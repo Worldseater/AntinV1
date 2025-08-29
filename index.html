@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌴 Тропический WebP Конвертер 🌿</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Фоновое видео тропического леса -->
+    <div class="background-container">
+        <video autoplay muted loop playsinline preload="auto" poster="img/background-converter.webp" class="background-video">
+            <source src="video/video-converter.webm" type="video/webm">
+            <source src="video/video-converter.mp4" type="video/mp4">
+            <!-- Fallback на изображение если видео не поддерживается -->
+            <img src="img/background-converter.webp" alt="Тропический лес" class="background-image" id="backgroundImage">
+        </video>
+        <div class="background-overlay"></div>
+        
+        <!-- Дополнительные слои параллакса -->
+        <div class="parallax-layer parallax-layer-1" id="parallaxLayer1"></div>
+        <div class="parallax-layer parallax-layer-2" id="parallaxLayer2"></div>
+        <div class="parallax-layer parallax-layer-3" id="parallaxLayer3"></div>
+    </div>
+
+    <!-- Основной контейнер -->
+    <div class="main-container">
+        <!-- Заголовок -->
+        <div class="title-section">
+            <h1 class="main-title">🌴 WebP Конвертер 🌿</h1>
+            <p class="subtitle">Преобразуйте ваши изображения в современный формат WebP</p>
+        </div>
+
+        <!-- Область для перетаскивания файлов -->
+        <div class="drop-zone" id="dropZone">
+            <div class="drop-content">
+                <div class="drop-icon">📁</div>
+                <p class="drop-text">Перетащите изображения сюда<br>или нажмите кнопку ниже</p>
+                <button class="select-files-btn" id="selectFilesBtn">🌿 Выбрать изображения</button>
+                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+            </div>
+        </div>
+
+        <!-- Настройки качества -->
+        <div class="quality-section">
+            <h3 class="section-title">⚙️ Настройки качества</h3>
+            <div class="quality-controls">
+                <input type="range" id="qualitySlider" min="1" max="100" value="80" class="quality-slider">
+                <div class="quality-value" id="qualityValue">Качество: 80%</div>
+            </div>
+        </div>
+
+        <!-- Кнопки управления -->
+        <div class="control-buttons">
+            <button class="convert-btn" id="convertBtn" disabled>🚀 Конвертировать</button>
+            <button class="open-folder-btn" id="openFolderBtn">📂 Открыть папку</button>
+        </div>
+
+        <!-- Статус конвертации -->
+        <div class="status-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="status-text" id="statusText">Готов к конвертации</div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <!-- <div class="notification" id="notification"></div> -->
+
+    <!-- Скрипты -->
+    <script src="js/converter.js"></script>
+</body>
+</html>
